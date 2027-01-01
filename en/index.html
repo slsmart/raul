@@ -71,15 +71,7 @@ h1{font-size:clamp(34px,4.1vw,62px)}
 .facts .l2{box-shadow:0 0 0 1.5px #fff}
 .recentre{position:absolute;right:12px;top:12px;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:#fff;color:#12212B;font-weight:650;font-size:15px;box-shadow:0 1px 2px #12212b40,0 3px 10px #12212b26}
 .soon{display:inline-block;align-self:flex-start;margin-top:18px;padding:6px 14px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
-.soon svg{width:34px;height:34px;flex:none}
-.live{padding:48px var(--pad) 24px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:36px clamp(24px,4vw,64px);align-items:center}
-.app{display:grid;justify-items:center;gap:18px}.app .soon{display:flex;align-items:center;gap:12px;margin:0;padding:9px 20px 9px 10px;border-radius:16px;font-size:18px}
-.phone{display:block;width:100%;max-width:600px;height:auto}
-.phone text{fill:var(--ink);font-size:24px;font-weight:700}.phone .mid,.phone .tagT text{text-anchor:middle}.phone .tagT text{fill:var(--bg)}.phone .small{fill:var(--mute);font-size:21px}
-.phone .wire{fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round}.phone .solid,.phone .tag{fill:var(--ink);stroke:none}.phone .sat{fill:var(--blue)}
-.phone .ax{stroke:var(--red)}.phone .ay{stroke:var(--blue)}.phone .az{stroke:var(--lift)}
-.ping{fill:none;stroke:#FFC31F;stroke-width:3;transform-origin:250px 226px;animation:ping 2.4s ease-out infinite}
-@keyframes ping{from{transform:scale(1);opacity:1}to{transform:scale(3.2);opacity:0}}
+.live{padding:48px var(--pad) 24px}
 .live h2{font-size:clamp(31px,4.2vw,60px);max-width:16em}
 .said{font-size:24px;font-weight:700;line-height:1.25;margin-top:18px;min-height:2.5em;max-width:28em}.live p{margin-top:8px;color:var(--mute);max-width:34em}
 .live .go{margin-top:14px;background:var(--ink);color:var(--bg)}
@@ -97,7 +89,6 @@ h1{font-size:clamp(34px,4.1vw,62px)}
 .fig{position:absolute;height:28%;aspect-ratio:1.2;transform:translateX(-50%);color:var(--ink);overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .fig .j{stroke:#F0AE00}.fig .b{stroke:var(--blue);stroke-width:7}.fig .f{fill:currentColor;stroke:none}.fig .s{fill:var(--card);stroke:var(--line2);stroke-width:2}.fig text{fill:var(--bg);stroke:none;font-size:17px;font-weight:850;text-anchor:middle}
 .pin{position:absolute;bottom:0;width:2px;margin-left:-1px;background:var(--line2)}.pin::before{content:"";position:absolute;left:-4px;top:-5px;width:10px;height:10px;border-radius:5px;background:var(--ink)}
-.pin i{display:none}
 .x1{left:calc(var(--pad) + var(--col))}.x2{left:50%}.x3{left:calc(100% - var(--pad) - var(--col))}
 .steps{background:var(--card);padding:24px var(--pad) 72px}
 .steps ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
@@ -123,17 +114,14 @@ footer a{color:inherit}
  .hero>div:first-child{display:contents}
  .map{order:1;margin:0 calc(var(--pad)*-1);position:sticky;top:0;z-index:2;background:var(--bg);transition:background 1.2s}
  .talk{order:2;margin-top:0}
+ .lede{margin-bottom:28px}
  #hill{height:48svh;--fade:linear-gradient(#000 92%,transparent)}
  .asks{gap:7px;margin-top:10px}.asks button{min-height:44px;padding:0 13px;font-size:16px}
  .where p{flex-basis:10em}.where small{font-size:14px}
  .say{min-height:3.5em;margin-top:16px;font-size:24px}.acts{margin-top:10px}
- .steps ol,.end,.live{grid-template-columns:minmax(0,1fr)}
- .pin i,.steps li::before{position:absolute;width:28px;height:28px;border-radius:14px;background:var(--ink);color:var(--bg);font:750 15px/28px Archivo,sans-serif;text-align:center}
- .pin i{display:block;left:-13px;bottom:-14px;z-index:1}
- .steps{padding-top:38px}.steps ol{counter-reset:n;gap:0}.steps li{counter-increment:n;border:0;padding:0 0 28px 44px}
- .steps li::before{content:counter(n);left:0;top:1px;margin:0}
- .steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:29px;bottom:-1px;width:2px;background:var(--line2)}
- .lap{padding-top:36px}
+ .steps ol,.end{grid-template-columns:minmax(0,1fr)}
+ .pin,.steps li::before{display:none}
+ .steps ol{gap:28px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -171,43 +159,13 @@ footer a{color:inherit}
     <div class="asks"><button data-e="lift">On the lift</button><button data-e="stop">Stopped</button><button data-e="fall">Fell</button><button data-e="jump">Jumped</button><button data-e="fast">Flying</button></div>
     <p class="said" id="said" aria-live="polite"></p>
   </div>
-  <figure class="app">
-    <svg class="phone" viewBox="0 0 620 580" role="img" aria-label="An iPhone using GPS and a 3-axis gyroscope to detect a lift ride, a jump and a fall">
-      <g class="wire"><path d="M104 92L232 150" stroke-dasharray="2 9"/><path d="M150 226H190M470 196H430M470 262H430"/><path d="M436 405H474" stroke-dasharray="2 9"/></g>
-      <g transform="translate(78 68) rotate(-28)"><path class="sat" d="M-52-13h32v26h-32zM20-13h32v26H20z"/><path class="wire" d="M-20 0h40"/><rect class="solid" x="-13" y="-17" width="26" height="34" rx="5"/></g>
-      <path class="wire" d="M112 74q14 10 10 30M128 62q24 18 18 52"/>
-      <text x="30" y="150">GPS</text>
-      <rect x="186" y="24" width="248" height="532" rx="42" fill="#0A141C" stroke="#7C8F9B" stroke-width="3"/>
-      <clipPath id="scr"><rect x="197" y="35" width="226" height="510" rx="32"/></clipPath>
-      <g clip-path="url(#scr)"><path fill="#1B3245" d="M197 35h226v510H197z"/>
-        <path fill="#DCE8F0" d="M197 290L250 226L300 158Q318 176 335 218Q360 236 390 262L423 284V326H197z"/>
-        <path fill="#0E1A24" d="M197 326h226v219H197z"/>
-        <path d="M212 262L300 150" fill="none" stroke="#9DB4C4" stroke-width="3"/>
-        <path d="M300 158Q318 176 335 218Q360 236 390 262" fill="none" stroke="#FFC31F" stroke-width="7" stroke-linecap="round"/>
-        <g stroke="#fff" stroke-width="2"><path d="M197 226H250M423 196H335M423 262H390"/><path d="M250 226V446M335 196V446M390 262V446" stroke-dasharray="2 7" opacity=".55"/></g>
-        <g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path stroke="#FF7F79" d="M204 356q12-5 24 0t24 0 24 0 24 0l14-3 12-12 20 0 8 28 7-16 10 3 9-2 6-26 7 46 7-38 6 24 7-4h10"/>
-          <path stroke="#6BB0FA" d="M204 392q12 5 24 0t24 0 24 0 24 0l16 3 10 9 20 0 8-26 7 16 10-2 9 2 6 24 7-44 7 36 6-20 7 2h10"/>
-          <path stroke="#fff" d="M204 428q12-4 24 0t24 0 24 0 24 0l16-2 10-7 20 0 8 20 7-12 10 1 9 0 6-20 7 38 7-30 6 16 7-4h10"/></g>
-        <path fill="#FFC31F" d="M229 462h162a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16H243l-16 13v-15a16 16 0 0 1-14-14v-28a16 16 0 0 1 16-16z"/>
-        <path d="M238 486v12M252 480v24M266 486v12M280 474v36M294 482v20M308 488v8M322 478v28M336 484v16M350 474v36M364 484v16M378 488v8" stroke="#12212B" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <rect x="280" y="48" width="60" height="17" rx="9" fill="#000"/>
-      <circle class="ping" cx="250" cy="226" r="11"/><g fill="#FFC31F" stroke="#12212B" stroke-width="3"><circle cx="250" cy="226" r="9"/><circle cx="335" cy="196" r="9"/><circle cx="390" cy="262" r="9"/></g>
-      <g class="tag"><rect x="14" y="206" width="138" height="40" rx="12"/><rect x="468" y="176" width="138" height="40" rx="12"/><rect x="468" y="242" width="138" height="40" rx="12"/></g>
-      <g class="tagT"><text x="83" y="234">On the lift</text><text x="537" y="204">Jumped</text><text x="537" y="270">Fell</text></g>
-      <g transform="translate(540 405)" fill="none" stroke-width="4"><circle r="40" class="az"/><ellipse rx="60" ry="19" class="ay"/><ellipse rx="19" ry="60" class="ax"/><rect class="solid" x="-9" y="-17" width="18" height="34" rx="4"/></g>
-      <text class="mid" x="537" y="500">Gyroscope</text><text class="mid small" x="537" y="526">X · Y · Z</text>
-    </svg>
-    <figcaption class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#1A8CF0"/><path d="M13.3 5.6L7 16.6M10.7 5.6L17 16.6M4.8 13.7h8M15.6 13.7h3.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>iPhone app coming soon</figcaption>
-  </figure>
 </section>
 
 <section class="lap">
   <h2>How Raul talks</h2><p class="sub">He doesn’t wait to be asked</p>
   <div class="scene"><svg class="prof" viewBox="0 -60 1200 300" preserveAspectRatio="none" aria-hidden="true">
 <path class="ground" d="M0 219L14 216L27 211L41 205L54 199L68 192L82 187L95 183L109 180L123 176L136 172L150 167L163 162L177 159L191 156L204 152L218 149L232 146L245 142L259 138L272 134L286 129L300 123L313 117L327 109L341 100L354 92L368 85L381 78L395 70L409 64L422 57L436 51L450 44L463 39L477 34L490 30L504 27L518 23L531 20L531 22L548 27L566 35L583 42L600 50L617 58L634 66L651 73L668 78L686 82L703 87L720 92L737 98L754 101L771 104L788 108L806 113L823 120L840 127L857 135L874 141L891 145L909 148L926 151L943 157L960 166L977 172L994 176L1011 180L1029 184L1046 189L1063 192L1080 195L1097 198L1114 204L1131 209L1149 214L1166 218L1183 219L1200 220L1200 240L0 240Z"/><path class="pyl" d="M40 205V171M130 174V78M300 123V27M430 54V-42M511 25V-9"/><path class="up" d="M40 171L130 78L300 27L430 -42L511 -9"/><path class="dn" d="M531 22L548 27L566 35L583 42L600 50L617 58L634 66L651 73L668 78L686 82L703 87L720 92L737 98L754 101L771 104L788 108L806 113L823 120L840 127L857 135L874 141L891 145L909 148L926 151L943 157L960 166L977 172L994 176L1011 180L1029 184L1046 189L1063 192L1080 195L1097 198L1114 204L1131 209L1149 214L1166 218L1183 219L1200 220"/><path class="arc" d="M905 143Q977 52 1060 187"/></svg>
-<span class="pin x1" style="top:69.3%"><i>1</i></span><span class="pin x2" style="top:36.7%"><i>2</i></span><span class="pin x3" style="top:77.3%"><i>3</i></span>
+<span class="pin x1" style="top:69.3%"></span><span class="pin x2" style="top:36.7%"></span><span class="pin x3" style="top:77.3%"></span>
 <svg class="fig x1" style="top:36.7%" viewBox="0 0 120 100" aria-hidden="true"><path stroke-width="4" d="M60 0V10Q60 16 54 16H42V68H78"/><path class="b" d="M62 92L104 85"/><path stroke-width="9" d="M54 62H76L80 84"/><path class="j" stroke-width="15" d="M53 57L56 40"/><path class="j" stroke-width="7" d="M57 42L72 52"/><circle class="f" cx="59" cy="23" r="9"/><path class="j" stroke-width="4" d="M62 22h6"/><path class="f" d="M91 4h16a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7h-8l-9 8v-8a7 7 0 0 1-6-7v-10a7 7 0 0 1 7-7z"/><text x="99.0" y="22">?</text></svg>
 <svg class="fig x2" style="top:11.3%" viewBox="0 0 120 100" aria-hidden="true"><path stroke-width="9" d="M55 92L47 62L50 36M69 92L76 62L72 34"/><path class="b" d="M26 37L98 28"/><path class="j" stroke-width="8" d="M90 94L99 76"/><circle class="f" cx="101" cy="71" r="6"/><path class="s" d="M14 100Q30 84 46 89Q62 78 80 88Q98 84 110 100Z"/><path class="f" d="M-1 48h30a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7h-22l-9 8v-8a7 7 0 0 1-6-7v-10a7 7 0 0 1 7-7z"/><text x="14.0" y="66">HA!</text></svg>
 <svg class="fig x3" style="top:38.0%" viewBox="0 0 120 100" aria-hidden="true"><path class="b" d="M26 88L92 72"/><path stroke-width="9" d="M42 82L46 62L62 54M78 73L84 55L62 54"/><path class="j" stroke-width="15" d="M61 48L56 33"/><path class="j" stroke-width="7" d="M55 33L32 22M59 36L72 48L64 74"/><circle class="f" cx="54" cy="15" r="9"/><path class="j" stroke-width="4" d="M57 14h6"/><path class="f" d="M93 8h16a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7h-8l-9 8v-8a7 7 0 0 1-6-7v-10a7 7 0 0 1 7-7z"/><text x="101.0" y="26">!</text></svg></div>
